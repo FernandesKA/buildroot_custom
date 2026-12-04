@@ -91,3 +91,8 @@ BR2_PACKAGE_WATCHDOG=y
 # BR2_TARGET_OBLFR is not set
 # BR2_PACKAGE_BLMCUSDK is not set
 # BR2_PACKAGE_MERGEBIN is not set
+
+# ftpmirror.gnu.org geo-redirects to mirrors that stall in this network
+BR2_GNU_MIRROR="https://ftp.gnu.org/gnu"
+# Abort stalled downloads instead of hanging (wget read timeout)
+BR2_WGET="wget -nd -t 3 --connect-timeout=10 --timeout=30"

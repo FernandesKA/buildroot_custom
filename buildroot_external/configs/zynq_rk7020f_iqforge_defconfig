@@ -86,3 +86,8 @@ BR2_PACKAGE_HOST_ZYNQ_DTGEN=y
 BR2_PACKAGE_HOST_ZYNQ_DTGEN_DTS_NAME="zynq-rk7020f-iqforge"
 BR2_PACKAGE_HOST_ZYNQ_DTGEN_XSA_PATH="$(BR2_EXTERNAL_FKA_PATH)/board/zynq/RK-ZYNQ7020-F-IQFORGE/system_wrapper.xsa"
 BR2_PACKAGE_HOST_ZYNQ_DTGEN_FALLBACK_DIR="$(BR2_EXTERNAL_FKA_PATH)/board/zynq/RK-ZYNQ7020-F-IQFORGE/dts/xilinx"
+
+# ftpmirror.gnu.org geo-redirects to mirrors that stall in this network
+BR2_GNU_MIRROR="https://ftp.gnu.org/gnu"
+# Abort stalled downloads instead of hanging (wget read timeout)
+BR2_WGET="wget -nd -t 3 --connect-timeout=10 --timeout=30"
