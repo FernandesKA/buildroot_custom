@@ -17,6 +17,9 @@
 #include "zynq-7000.dtsi"
 
 / {
+	/* board identity for the SWUpdate hardware-compatibility check
+	 * (S01hwrevision writes the first entry into /etc/hwrevision) */
+	compatible = "fka,zynq-pluto-sky", "xlnx,zynq-7000";
 	chosen {
 		bootargs = "earlycon";
 		stdout-path = "serial0:115200n8";
@@ -65,6 +68,14 @@
 	device_type = "serial";
 	port-number = <1>;
 	status = "okay";
+};
+/* A/B OTA: kernel watchdog (nowayout) resets a hung slot so U-Boot can roll
+ * back after bootlimit attempts. U-Boot also arms the same SWDT before boot,
+ * so a failure before userspace starts still produces a reset. */
+&watchdog0 {
+	status = "okay";
+	reset-on-timeout;
+	timeout-sec = <60>;
 };
 &clkc {
 	fclk-enable = <0x1>;
